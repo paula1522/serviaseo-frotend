@@ -1,0 +1,9 @@
+<button
+  [type]="type"
+  class="sa-btn"
+  [ngClass]="'sa-btn--' + btnClass"
+  [disabled]="disabled"
+  (click)="onClick.emit()">
+  <i *ngIf="icon" [class]="icon"></i>
+  {{ texto }}
+</button>

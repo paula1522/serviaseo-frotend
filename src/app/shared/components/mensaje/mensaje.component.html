@@ -1,0 +1,14 @@
+<div *ngIf="mensaje" class="sa-mensaje" [ngClass]="'sa-mensaje--' + tipo">
+  <div class="sa-mensaje-inner">
+    <i class="bi sa-mensaje-icon"
+      [ngClass]="{
+        'bi-check-circle-fill': tipo === 'success',
+        'bi-x-circle-fill':    tipo === 'danger',
+        'bi-info-circle-fill': tipo === 'info'
+      }"></i>
+    <span>{{ mensaje }}</span>
+  </div>
+  <button class="sa-mensaje-close" (click)="cerrar()">
+    <i class="bi bi-x"></i>
+  </button>
+</div>

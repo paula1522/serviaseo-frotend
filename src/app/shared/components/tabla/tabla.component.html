@@ -1,0 +1,31 @@
+<div class="sa-table-wrapper">
+  <table class="sa-table">
+    <thead>
+      <tr>
+        <th *ngFor="let col of columnas">{{ col.titulo }}</th>
+        <th *ngIf="acciones && acciones.length">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let fila of datos">
+        <td *ngFor="let col of columnas">{{ fila[col.campo] }}</td>
+        <td *ngIf="acciones && acciones.length" class="sa-actions-cell">
+          <button
+            *ngFor="let accion of acciones"
+            class="sa-action-btn"
+            [class]="'sa-action-btn ' + (accion.clase || '')"
+            (click)="accion.onClick(fila)">
+            <i [class]="accion.icono"></i>
+            {{ accion.texto }}
+          </button>
+        </td>
+      </tr>
+      <tr *ngIf="datos.length === 0">
+        <td [colSpan]="columnas.length + 1" class="sa-empty">
+          <i class="bi bi-inbox"></i>
+          Sin registros
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,26 @@
+.sa-card {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #e8eae9;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.sa-card-header {
+  display: flex;
+  align-items: center;
+  padding: 16px 22px;
+  border-bottom: 1px solid #f0f2f1;
+}
+
+.sa-card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1A3A4A;
+  letter-spacing: -0.3px;
+}
+
+.sa-card-body {
+  padding: 22px;
+}

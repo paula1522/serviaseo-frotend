@@ -1,0 +1,64 @@
+.sa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 20px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  font-family: inherit;
+}
+.sa-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* primary — aqua */
+.sa-btn--btn-primary {
+  background: #3ABFA8;
+  color: #0D3D35;
+  border-color: #3ABFA8;
+}
+.sa-btn--btn-primary:hover:not(:disabled) {
+  background: #2E6B5E;
+  border-color: #2E6B5E;
+  color: #fff;
+}
+
+/* secondary — outline oscuro */
+.sa-btn--btn-secondary {
+  background: #fff;
+  color: #4A4A4A;
+  border: 1px solid #e8eae9;
+}
+.sa-btn--btn-secondary:hover:not(:disabled) {
+  background: #f4f6f5;
+  border-color: #c4c9c7;
+}
+
+/* danger */
+.sa-btn--btn-danger {
+  background: #fee2e2;
+  color: #a32d2d;
+  border-color: #f09595;
+}
+.sa-btn--btn-danger:hover:not(:disabled) {
+  background: #fca5a5;
+  border-color: #e24b4a;
+  color: #791f1f;
+}
+
+/* dark */
+.sa-btn--btn-dark {
+  background: #1A3A4A;
+  color: #3ABFA8;
+  border-color: #1A3A4A;
+}
+.sa-btn--btn-dark:hover:not(:disabled) {
+  background: #122b38;
+  color: #3ABFA8;
+}

@@ -1,0 +1,37 @@
+<nav class="sa-navbar">
+  <div class="sa-navbar-inner">
+
+    <a class="sa-logo" routerLink="/">
+      <div class="sa-logo-icon">
+        <i class="bi bi-droplet-fill"></i>
+      </div>
+      Servi<span>Aseo</span>
+    </a>
+
+    <button class="sa-toggler" (click)="toggleMenu()" [class.open]="menuOpen">
+      <i class="bi" [ngClass]="menuOpen ? 'bi-x' : 'bi-list'"></i>
+    </button>
+
+    <ul class="sa-nav-links" [class.open]="menuOpen">
+      <li>
+        <a class="sa-link" routerLink="/verificar-cliente"
+          routerLinkActive="active" (click)="closeMenu()">
+          <i class="bi bi-person"></i> Clientes
+        </a>
+      </li>
+      <li>
+        <a class="sa-link" routerLink="/crear-factura"
+          routerLinkActive="active" (click)="closeMenu()">
+          <i class="bi bi-plus-circle"></i> Nueva factura
+        </a>
+      </li>
+      <li>
+        <a class="sa-link" routerLink="/facturas"
+          routerLinkActive="active" (click)="closeMenu()">
+          <i class="bi bi-receipt"></i> Facturas
+        </a>
+      </li>
+    </ul>
+
+  </div>
+</nav>

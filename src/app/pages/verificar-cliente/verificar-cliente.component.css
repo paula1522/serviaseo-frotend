@@ -1,0 +1,205 @@
+/* fila flexible para input + botón */
+.sa-field-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.sa-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.sa-label {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+/* estilos base para inputs */
+.sa-inp {
+  width: 100%;
+  height: 38px;
+  border: 1px solid #e8eae9;
+  border-radius: 10px;
+  padding: 0 12px;
+  font-size: 13px;
+  color: #1A3A4A;
+  background: #f9fafb;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.13s;
+}
+
+.sa-inp:focus {
+  border-color: #3ABFA8;
+  background: #fff;
+}
+
+/* estado error */
+.sa-inp--error {
+  border-color: #f09595;
+  background: #fff5f5;
+}
+
+/* textarea */
+.sa-textarea {
+  height: auto;
+  padding: 10px 12px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* select personalizado */
+.sa-sel {
+  width: 100%;
+  height: 38px;
+  border: 1px solid #e8eae9;
+  border-radius: 10px;
+  padding: 0 12px;
+  font-size: 13px;
+  color: #1A3A4A;
+  background: #f9fafb;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 7L11 1' stroke='%236b7280' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  outline: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.sa-sel:focus {
+  border-color: #3ABFA8;
+  background-color: #fff;
+}
+
+/* tarjeta de cliente encontrado */
+.sa-client-found {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #D6EDE8;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+/* avatar circular */
+.sa-client-av {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #3ABFA8;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sa-client-info {
+  flex: 1;
+}
+
+.sa-client-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #2E6B5E;
+}
+
+.sa-client-meta {
+  font-size: 11px;
+  color: #3d7a6a;
+  margin-top: 2px;
+}
+
+/* badge "registrado" */
+.sa-client-badge {
+  font-size: 11px;
+  font-weight: 500;
+  background: #3ABFA8;
+  color: #0D3D35;
+  padding: 4px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* grid de dos columnas para el formulario */
+.sa-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* campo que ocupa ambas columnas */
+.sa-field--full {
+  grid-column: 1 / -1;
+}
+
+/* pie del formulario */
+.sa-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* nota informativa */
+.sa-found-note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.sa-found-note i {
+  color: #9ca3af;
+}
+
+/* responsive */
+@media (max-width: 600px) {
+  .sa-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sa-field--full {
+    grid-column: 1;
+  }
+
+  .sa-field-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sa-field-row app-boton {
+    width: 100%;
+  }
+
+  .sa-field-row app-boton .sa-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .sa-form-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sa-form-footer app-boton .sa-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .sa-page-title {
+    font-size: 20px;
+  }
+}

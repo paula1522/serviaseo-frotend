@@ -1,0 +1,167 @@
+<div class="sa-page" [formGroup]="facturaForm">
+
+  <!-- encabezado de página -->
+  <div class="sa-page-header">
+    <h1 class="sa-page-title">Nueva factura</h1>
+    <p class="sa-page-sub">ServiAseo · Bogotá, D.C.</p>
+  </div>
+
+  <app-mensaje [mensaje]="mensaje" [tipo]="mensajeTipo"></app-mensaje>
+
+  <!-- layout  -->
+  <div class="sa-layout">
+
+  <!-- formulario -->
+    <div class="sa-main">
+
+      <!-- buscar cliente -->
+      <app-card titulo="Datos del cliente">
+        <div class="sa-field-row">
+          <div class="sa-field">
+            <label class="sa-label">Número de documento</label>
+            <input class="sa-inp" type="text" inputmode="numeric" formControlName="numeroDocumento"
+              placeholder="Solo números (mínimo 6 dígitos)"
+              [class.sa-inp--error]="facturaForm.get('numeroDocumento')?.invalid && facturaForm.get('numeroDocumento')?.touched">
+            <div class="sa-error" *ngIf="facturaForm.get('numeroDocumento')?.invalid && facturaForm.get('numeroDocumento')?.touched">
+              {{ getErrorMessage('numeroDocumento') }}
+            </div>
+          </div>
+          <app-boton
+            texto="Buscar"
+            type="button"
+            icon="bi bi-search"
+            [disabled]="buscandoCliente"
+            btnClass="btn-dark"
+            (click)="buscarCliente()">  
+          </app-boton>
+        </div>
+
+        <!-- tarjeta de cliente encontrado -->
+        <div class="sa-client-found" *ngIf="clienteBuscado">
+          <div class="sa-client-av">
+            {{ clienteBuscado.nombres?.charAt(0) }}{{ clienteBuscado.apellidos?.charAt(0) }}
+          </div>
+          <div>
+            <div class="sa-client-name">{{ clienteBuscado.nombres }} {{ clienteBuscado.apellidos }}</div>
+            <div class="sa-client-email">{{ clienteBuscado.email }}</div>
+          </div>
+        </div>
+      </app-card>
+
+      <!-- selección de tipo de limpieza -->
+      <app-card titulo="Tipo de limpieza">
+        <label class="sa-label">Selecciona el servicio</label>
+        <select class="sa-sel" formControlName="idTipoLimpieza">
+          <option [ngValue]="null">Seleccione un tipo...</option>
+          <option *ngFor="let tipo of tiposLimpieza" [ngValue]="tipo.idTipoLimpieza">
+            {{ tipo.nombre }} — {{ tipo.precioBase | currency }}
+          </option>
+        </select>
+        <div class="sa-error" *ngIf="facturaForm.get('idTipoLimpieza')?.invalid && facturaForm.get('idTipoLimpieza')?.touched">
+          Campo obligatorio
+        </div>
+      </app-card>
+
+      <!-- productos adicionales  -->
+      <app-card titulo="Productos adicionales">
+
+        <!-- tabla de productos  -->
+        <div class="sa-prod-table-wrap" *ngIf="productosFormArray.length > 0">
+          <table class="sa-prod-table">
+            <thead>
+              <tr>
+                <th class="col-producto">Producto</th>
+                <th class="col-cant">Cant.</th>
+                <th class="col-precio">Precio unit.</th>
+                <th class="col-sub">Subtotal</th>
+                <th class="col-del"></th>
+              </tr>
+            </thead>
+            <tbody formArrayName="productos">
+              <tr *ngFor="let prod of productosFormArray.controls; let i = index" [formGroupName]="i">
+                <td>
+                  <select class="sa-sel sa-sel--sm" formControlName="idProducto" (change)="onProductoChange(i)">
+                    <option [ngValue]="null">— Seleccione —</option>
+                    <option *ngFor="let p of productosDisponibles" [ngValue]="p.idProducto">
+                      {{ p.nombre }} (Stock: {{ p.stock }})
+                    </option>
+                  </select>
+                </td>
+                <td>
+                  <input class="sa-inp sa-inp--sm sa-inp--center" type="number"
+                    formControlName="cantidad" (input)="actualizarSubtotal(i)" min="1">
+                </td>
+                <td>
+                  <input class="sa-inp sa-inp--sm" type="text" formControlName="precioUnitario" readonly>
+                </td>
+                <td>
+                  <input class="sa-inp sa-inp--sm sa-inp--green" type="text" formControlName="subtotal" readonly>
+                </td>
+                <td>
+                  <app-boton
+                    texto=""
+                    type="button"
+                    icon="bi bi-trash"
+                    btnClass="btn-danger"
+                    (click)="eliminarProducto(i)">  
+                  </app-boton>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- mensaje cuando no hay productos -->
+        <div class="sa-empty-prods" *ngIf="productosFormArray.length === 0">
+          <i class="bi bi-box-seam"></i>
+          Aún no has agregado productos
+        </div>
+
+        <!-- botón para agregar producto -->
+        <app-boton
+          texto="Agregar producto"
+          type="button"
+          icon="bi bi-plus-circle"
+          btnClass="btn-outline"
+          (click)="agregarProducto()">  
+        </app-boton>
+      </app-card>
+
+    </div>
+
+    <!-- resumen de factura -->
+    <div class="sa-side">
+      <app-card titulo="Resumen">
+        <div class="sa-total-row">
+          <span>Productos</span>
+          <span>{{ subtotalProductos | currency }}</span>
+        </div>
+        <div class="sa-total-row">
+          <span>Servicio limpieza</span>
+          <span>{{ precioLimpieza | currency }}</span>
+        </div>
+        <div class="sa-total-row">
+          <span>Subtotal</span>
+          <span>{{ subtotalTotal | currency }}</span>
+        </div>
+        <div class="sa-total-row">
+          <span>IVA ({{ impuestoPorcentaje }}%)</span>
+          <span>{{ valorImpuesto | currency }}</span>
+        </div>
+        <div class="sa-total-grand">
+          <span>Total</span>
+          <span>{{ totalFactura | currency }}</span>
+        </div>
+        <!-- botón crear factura -->
+        <app-boton
+          texto="Crear factura"
+          type="button"
+          icon="bi bi-check-circle"
+          btnClass="btn-primary"
+          (click)="guardarFactura()">  
+        </app-boton>
+      </app-card>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,118 @@
+<div class="sa-page">
+
+  <div class="sa-page-header">
+    <h1 class="sa-page-title">Facturas</h1>
+    <p class="sa-page-sub">Listado de servicios realizados · ServiAseo</p>
+  </div>
+
+  <app-mensaje [mensaje]="mensaje" [tipo]="mensajeTipo"></app-mensaje>
+
+  <app-tabla
+    [columnas]="columnas"
+    [datos]="facturas"
+    [acciones]="acciones"
+    trackBy="idFactura">
+  </app-tabla>
+
+</div>
+
+<!-- Backdrop del modal -->
+<div class="sa-modal-backdrop" *ngIf="mostrarModal" (click)="cerrarModal()"></div>
+
+<!-- Modal de detalle -->
+<div class="sa-modal" *ngIf="mostrarModal && detalleFactura">
+  <div class="sa-modal-dialog">
+
+    <div class="sa-modal-header">
+      <div>
+        <p class="sa-modal-label">Detalle de factura</p>
+        <h2 class="sa-modal-title">{{ detalleFactura.cabecera?.numeroFactura }}</h2>
+      </div>
+      <button class="sa-modal-close" (click)="cerrarModal()">
+        <i class="bi bi-x"></i>
+      </button>
+    </div>
+
+    <div class="sa-modal-body">
+
+      <!-- Información básica -->
+      <div class="sa-info-grid">
+        <div class="sa-info-item">
+          <span class="sa-info-label">Cliente</span>
+          <span class="sa-info-val">{{ detalleFactura.cabecera?.cliente }}</span>
+        </div>
+        <div class="sa-info-item">
+          <span class="sa-info-label">Email</span>
+          <span class="sa-info-val">{{ detalleFactura.cabecera?.emailCliente }}</span>
+        </div>
+        <div class="sa-info-item">
+          <span class="sa-info-label">Empleado</span>
+          <span class="sa-info-val">{{ detalleFactura.cabecera?.empleado }}</span>
+        </div>
+        <div class="sa-info-item">
+          <span class="sa-info-label">Fecha</span>
+          <span class="sa-info-val">{{ detalleFactura.cabecera?.fechaEmision | date:'medium' }}</span>
+        </div>
+        <div class="sa-info-item">
+          <span class="sa-info-label">Tipo de limpieza</span>
+          <span class="sa-info-val">{{ detalleFactura.cabecera?.tipoLimpieza }}</span>
+        </div>
+        <div class="sa-info-item">
+          <span class="sa-info-label">Precio base</span>
+          <span class="sa-info-val sa-info-val--highlight">{{ detalleFactura.cabecera?.precioBase | currency }}</span>
+        </div>
+      </div>
+
+      <!-- Productos -->
+      <p class="sa-section-label">Productos</p>
+      <div class="sa-prod-table-wrap">
+        <table class="sa-prod-table">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Cant.</th>
+              <th>Precio unit.</th>
+              <th>Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of detalleFactura.detalles; trackBy: trackByProducto">
+              <td>{{ item.producto }}</td>
+              <td>{{ item.cantidad }}</td>
+              <td>{{ item.precioUnitario | currency }}</td>
+              <td>{{ item.subtotal | currency }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Totales -->
+      <div class="sa-totales">
+        <div class="sa-total-row">
+          <span>Subtotal productos</span>
+          <span>{{ detalleFactura.cabecera?.subtotalProductos | currency }}</span>
+        </div>
+        <div class="sa-total-row">
+          <span>Impuesto ({{ detalleFactura.cabecera?.porcentajeImpuesto }}%)</span>
+          <span>Incluido</span>
+        </div>
+        <div class="sa-total-row sa-total-row--grand">
+          <span>Total</span>
+          <span>{{ detalleFactura.cabecera?.total | currency }}</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="sa-modal-footer">
+      <app-boton
+        texto="Cerrar"
+        type="button"
+        btnClass="btn-secondary"
+        icon="bi bi-x-circle"
+        (click)="cerrarModal()">
+      </app-boton>
+    </div>
+
+  </div>
+</div>

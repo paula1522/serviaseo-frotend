@@ -1,0 +1,136 @@
+<div class="sa-page">
+
+  <!-- encabezado -->
+  <div class="sa-page-header">
+    <h1 class="sa-page-title">Clientes</h1>
+    <p class="sa-page-sub">Buscar o registrar cliente · ServiAseo</p>
+  </div>
+
+  <app-mensaje [mensaje]="mensaje" [tipo]="mensajeTipo"></app-mensaje>
+
+  <!-- tarjeta de búsqueda -->
+  <app-card titulo="Verificar cliente">
+    <form [formGroup]="documentoForm" (ngSubmit)="verificar()">
+      <div class="sa-field-row">
+        <div class="sa-field">
+          <label class="sa-label">Número de documento</label>
+          <input class="sa-inp" type="text" inputmode="numeric" formControlName="numeroDocumento"
+            placeholder="Solo números (Ej: 1234567890)"
+            [class.sa-inp--error]="documentoForm.get('numeroDocumento')?.invalid && documentoForm.get('numeroDocumento')?.touched">
+          <div class="sa-error"
+            *ngIf="documentoForm.get('numeroDocumento')?.invalid && documentoForm.get('numeroDocumento')?.touched">
+            {{ getErrorMessage('numeroDocumento') }}
+          </div>
+        </div>
+        <app-boton texto="Buscar" type="submit" icon="bi bi-search" btnClass="btn-dark" [disabled]="buscando">
+        </app-boton>
+      </div>
+    </form>
+
+    <!-- tarjeta de cliente encontrado  -->
+    <div class="sa-client-found" *ngIf="clienteEncontrado">
+      <div class="sa-client-av">
+        {{ clienteEncontrado.nombres?.charAt(0) }}{{ clienteEncontrado.apellidos?.charAt(0) }}
+      </div>
+      <div class="sa-client-info">
+        <div class="sa-client-name">{{ clienteEncontrado.nombres }} {{ clienteEncontrado.apellidos }}</div>
+        <div class="sa-client-meta">{{ clienteEncontrado.email }} · {{ clienteEncontrado.telefono }}</div>
+      </div>
+      <div class="sa-client-badge">Registrado</div>
+    </div>
+  </app-card>
+
+  <!-- tarjeta de registro  -->
+  <app-card [titulo]="clienteEncontrado ? 'Datos del cliente' : 'Nuevo registro'"
+    *ngIf="clienteEncontrado || registroForm.get('numeroDocumento')?.value">
+
+    <form [formGroup]="registroForm" (ngSubmit)="registrar()">
+      <div class="sa-form-grid">
+
+        <!-- nombres -->
+        <div class="sa-field">
+          <label class="sa-label">Nombres</label>
+          <input class="sa-inp" type="text" formControlName="nombres" placeholder="Nombres completos"
+            [class.sa-inp--error]="registroForm.get('nombres')?.invalid && registroForm.get('nombres')?.touched">
+          <div class="sa-error" *ngIf="registroForm.get('nombres')?.invalid && registroForm.get('nombres')?.touched">
+            {{ getErrorMessage('nombres') }}
+          </div>
+        </div>
+
+        <!-- apellidos -->
+        <div class="sa-field">
+          <label class="sa-label">Apellidos</label>
+          <input class="sa-inp" type="text" formControlName="apellidos" placeholder="Apellidos completos"
+            [class.sa-inp--error]="registroForm.get('apellidos')?.invalid && registroForm.get('apellidos')?.touched">
+          <div class="sa-error" *ngIf="registroForm.get('apellidos')?.invalid && registroForm.get('apellidos')?.touched">
+            {{ getErrorMessage('apellidos') }}
+          </div>
+        </div>
+
+        <!-- tipo documento  -->
+        <div class="sa-field">
+          <label class="sa-label">Tipo de documento</label>
+          <select class="sa-sel" formControlName="tipoDocumento">
+            <option value="CC">Cédula de ciudadanía (CC)</option>
+            <option value="NIT">NIT</option>
+            <option value="CE">Cédula de extranjería (CE)</option>
+          </select>
+        </div>
+
+        <!-- número documento -->
+        <div class="sa-field">
+          <label class="sa-label">Número de documento</label>
+          <input class="sa-inp" type="text" formControlName="numeroDocumento" placeholder="Número"
+            [class.sa-inp--error]="registroForm.get('numeroDocumento')?.invalid && registroForm.get('numeroDocumento')?.touched">
+          <div class="sa-error" *ngIf="registroForm.get('numeroDocumento')?.invalid && registroForm.get('numeroDocumento')?.touched">
+            {{ getErrorMessage('numeroDocumento') }}
+          </div>
+        </div>
+
+        <!-- teléfono -->
+        <div class="sa-field">
+          <label class="sa-label">Teléfono</label>
+          <input class="sa-inp" type="text" formControlName="telefono" placeholder="Ej: 3001234567"
+            [class.sa-inp--error]="registroForm.get('telefono')?.invalid && registroForm.get('telefono')?.touched">
+          <div class="sa-error" *ngIf="registroForm.get('telefono')?.invalid && registroForm.get('telefono')?.touched">
+            {{ getErrorMessage('telefono') }}
+          </div>
+        </div>
+
+        <!-- email -->
+        <div class="sa-field">
+          <label class="sa-label">Email</label>
+          <input class="sa-inp" type="email" formControlName="email" placeholder="correo@ejemplo.com"
+            [class.sa-inp--error]="registroForm.get('email')?.invalid && registroForm.get('email')?.touched">
+          <div class="sa-error" *ngIf="registroForm.get('email')?.invalid && registroForm.get('email')?.touched">
+            {{ getErrorMessage('email') }}
+          </div>
+        </div>
+
+        <!-- dirección  -->
+        <div class="sa-field sa-field--full">
+          <label class="sa-label">Dirección</label>
+          <textarea class="sa-inp sa-textarea" formControlName="direccion"
+            placeholder="Dirección completa en Bogotá" rows="2"
+            [class.sa-inp--error]="registroForm.get('direccion')?.invalid && registroForm.get('direccion')?.touched"></textarea>
+          <div class="sa-error" *ngIf="registroForm.get('direccion')?.invalid && registroForm.get('direccion')?.touched">
+            {{ getErrorMessage('direccion') }}
+          </div>
+        </div>
+
+      </div> 
+
+      <!-- pie del formulario -->
+      <div class="sa-form-footer">
+        <span class="sa-found-note" *ngIf="clienteEncontrado">
+          <i class="bi bi-info-circle"></i>
+          Cliente ya registrado. No se puede modificar.
+        </span>
+        <app-boton texto="Registrar cliente" type="submit" icon="bi bi-save" btnClass="btn-primary"
+          [disabled]="registrando || clienteEncontrado !== null">
+        </app-boton>
+      </div>
+    </form>
+  </app-card>
+
+</div>
